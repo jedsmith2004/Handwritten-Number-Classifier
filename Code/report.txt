@@ -1,0 +1,31 @@
+﻿## MNIST Image Classifier Assignment Report
+
+
+## Feature Extraction
+
+
+My features are a threshold mask, gaussian blur for the mask feature. Then rotating, flipping, applying a gaussian blur and clipping in an augmented image feature. The gaussian blur is done again here to train the data on it, before it is predicted with gaussian blur. The rotating and flipping also allows training for variation or imperfection. The PCA reduces models and improves performance by removing less relevant models, selecting all models explaining 95% variance. The training feature uses SVM with a one-vs-all strategy and a granularization approach to train the model. Once done, it can then predict based on this SVM model.
+
+
+## Classifier Design
+
+
+My classifier trains data by first adding a threshold mask and then a gaussian blur on top of it., then finally normalizing it. After experimentation, I found the optimal depth of the gaussian blur should be 3 to reduce noise as much as possible without compromising the result. It then adds augmented images to the training set, such as rotated flipped images. These increased the ability to categorise noisy and impartial data. It then applies PCA to the results and only removes enough models to explain 95% variance. This removes irrelevant data and improves performance. It then trains the model with SVM using granularization and a one-vs-all strategy, this is better than KNN because PCA is very helpful for noisy or masked data in this model, unlike KNN. On the down side, it is a lot slower to train but still way under 5 minutes on my machine This batches the operation and significantly speeds up performance. The batch size, number of epochs, learning rate and regularisation strength can all be adjusted. Then in evaluation, it collects decision scores for each class and determines the class with the highest score for each sample.
+
+
+## Performance
+
+
+My percentage correctness scores (accuracy, to 1 decimal place) for the test data are as follows.
+
+
+Accuracy on Noisy test data: 99.8%
+
+
+Accuracy on Masked test data: 97.9%
+
+
+## Analysis of Results
+
+
+First I made a Single Nearest Neighbour algorithm without PCA. This yielded a result around 89% and 70%. Implementing KNN, this improved it to 92% and 79%. I could tweak the value of k here and found the optimal value was 4. Adding a PCA, I got to 94% and 82%. These were fast results and very accurate, I could've stopped there but after some consideration, I implemented an SVM model. It wasn't very fast and the first few tries didn't finish training. I added granularization with gradient descent and other features, until it reached the highest score it was going to get. I implemented a PCA where the number of models cannot let the variance go under 95%. I tried this on my original KNN, which yielded better results. Then I added a threshold mask and gaussian blur to reduce noise to both models, finding SVM was higher, now at 97% and 94%. The gaussian blur was most optimal at a sigma of 3 and after the threshold mask. After tweaking the data and applying the gaussian 3 times, I got my accuracy even higher. I then added variation to the training data to be able to recognise different data, such as rotating it and flipping it. This increased my accuracy to 99% and 97%. After this I struggled to achieve any higher, no matter which techniques I implemented. I found that when viewing the confusion matrices for both noisy and masked data, the outliers were 4 and 9 in the noisy set but more interestingly, mostly 3 and 8 in the masked set. 8 kept getting confused for 0, where there was probably a mask over the middle line. 3 kept getting confused for 5, the bottom half is almost identical, so if the mask covered some of the top half, it is understandable why it was getting confused.
