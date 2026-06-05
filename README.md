@@ -1,6 +1,6 @@
 # MNIST From-Scratch Image Classifier (SVM + KNN)
 
-Portfolio-ready machine learning project implementing custom Support Vector Machine (SVM) and K-Nearest Neighbors (KNN) classifiers (no high-level ML training APIs) for MNIST digit recognition. Includes full preprocessing pipeline (masking, Gaussian blur), data augmentation, PCA (95% variance), and handcrafted multi-class SVM (One-vs-All + mini-batch gradient descent).
+Machine learning project implementing custom Support Vector Machine (SVM) and K-Nearest Neighbors (KNN) classifiers (no high-level ML training APIs) for MNIST digit recognition. Includes full preprocessing pipeline (masking, Gaussian blur), data augmentation, PCA (95% variance), and handcrafted multi-class SVM (One-vs-All + mini-batch gradient descent).
 
 Full detailed documentation lives in `Code/README.md`.
 
@@ -66,12 +66,6 @@ git push -u origin main
 git tag v1.0.0
 git push origin v1.0.0
 ```
-
-## What to Showcase in Portfolio
-- Algorithm implementation (no reliance on scikit-learn classifiers for SVM core)
-- Clear documentation & type hints
-- Performance improvement narrative (`report.txt` + `CHANGELOG.md`)
-- Engineering practices: config separation, reproducibility, modularity
 
 ## License
 MIT (see `Code/LICENSE`).
